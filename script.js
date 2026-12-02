@@ -1,4 +1,4 @@
-let numberOfGameCards;
+let numberLines, numberColumns;
 let saved = 0;
 let onePush = 0, onePushchooseCard = 0;
 const Symbols = ["😀", "😁", "😂", "🤣" , "😍", "😘",
@@ -11,13 +11,14 @@ let twoSymbols = 0;
 let doublingSymbols = [];
 let doublingSymbols_copy = [];
 let chosenIndex = [];
+let firstPush = 0;
 
 function opacityCard(element) {
     document.getElementById(element).classList.add("active");
 }
 
-function doublingSymbol(inputValue) {
-    const symbolLength = inputValue * inputValue / 2;
+function doublingSymbol(inputOne, inputTwo) {
+    const symbolLength = inputOne * inputTwo / 2;
     let e = 0;
     for (let i = 1; i <= 2; ++i) {
         for (let j = 0; j < symbolLength; ++j) {
@@ -34,32 +35,36 @@ function chosenSymbol(doublingSymbols2) {
 
 function chooseCard() {
     if (onePushchooseCard === 0) {
-    const idValue = document.getElementById("sizeGrid").value;
-    const numberOfGameCardsChosen = idValue * idValue;
+    const idValueLines = document.getElementById("sizeGridLines").value;
+    const idValueColumns = document.getElementById("sizeGridColumns").value;
+    const numberOfGameCardsChosen = idValueLines * idValueColumns;
     chosenIndex.length = numberOfGameCardsChosen;
     ++onePushchooseCard;
     }
     const chosen = Math.floor(Math.random() * chosenIndex.length);
-    chosenIndex.splice(chosen, 1);
+    chosenIndex.splice(chosen, 1);     
     return chosen;   
 }
 
 function createGridButton() {   
-    numberOfGameCards = document.getElementById("sizeGrid").value;
-    if (onePush === 0 && numberOfGameCards % 2 == 0 && numberOfGameCards <= 8) {
-        doublingSymbol(numberOfGameCards);
+    numberLines = document.getElementById("sizeGridLines").value;
+    numberColumns = document.getElementById("sizeGridColumns").value;
+    if (onePush === 0 && numberLines * numberColumns % 2 == 0) {
+        doublingSymbol(numberLines, numberColumns);
         const randomIndex = chosenSymbol(doublingSymbols);
+        console.log(randomIndex);
         const currentSymbol1 = doublingSymbols[randomIndex];
+        console.log(currentSymbol1);
         let currentSymbol;
         let chosenCard = [];
         for (let i = 0; i < 2; ++i) {
             chosenCard[i] = chooseCard();
             console.log(chosenCard[i]);
         }
-        for (let i = 0; i < numberOfGameCards; ++i) {
-            for (let j = 0; j < numberOfGameCards; ++j) {
+        for (let i = 0; i < numberLines; ++i) {
+            for (let j = 0; j < numberColumns; ++j) {
                 for (let card of chosenCard) {
-                    if (card === saved) {
+                    if (card === saved) {   
                         currentSymbol = currentSymbol1;
                         console.log(card);
                         break;
@@ -69,7 +74,7 @@ function createGridButton() {
                 }
             document.getElementById("container").innerHTML += 
             `<button type="button"
-            class="gameCard" id="${saved}" 
+            class="gameCard" id="${saved}"  
             onclick="pushButton(${saved},'${currentSymbol}');"></button>`;
             opacityCard(saved);
             addFirstSymbol(saved);
@@ -128,5 +133,7 @@ function twoOpenedCards(elementId, elementId2) {
 
 
 
+
+ 
 
  
