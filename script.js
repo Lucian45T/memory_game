@@ -33,6 +33,12 @@ function chosenSymbol(doublingSymbols2) {
     return currentSymbol1;
 }
 
+function opacityZero() {
+    document.getElementById("sizeGridLines").classList.add("active");
+    document.getElementById("sizeGridColumns").classList.add("active");
+    document.getElementById("createGrid").classList.add("active");
+}
+
 function chooseCard() {
     if (onePushchooseCard === 0) {
     const idValueLines = document.getElementById("sizeGridLines").value;
@@ -49,7 +55,12 @@ function chooseCard() {
 function createGridButton() {   
     numberLines = document.getElementById("sizeGridLines").value;
     numberColumns = document.getElementById("sizeGridColumns").value;
+    if (numberLines * numberColumns % 2 != 0) {
+        document.getElementById("error").classList.add("active");
+        opacityZero();
+    }
     if (onePush === 0 && numberLines * numberColumns % 2 == 0) {
+        opacityZero();
         doublingSymbol(numberLines, numberColumns);
         const randomIndex = chosenSymbol(doublingSymbols);
         console.log(randomIndex);
@@ -129,11 +140,3 @@ function twoOpenedCards(elementId, elementId2) {
         }
     } 
 }
-   
-
-
-
-
- 
-
- 
