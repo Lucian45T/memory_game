@@ -9,3 +9,26 @@
   opacity: 1;
 } 
 
+.d-print-none {
+  opacity: 0;
+}
+
+.d-print-none.active {
+  opacity: 1;
+}
+
+.form-control-sm {
+  opacity: 1;
+}
+
+.form-control-sm.active {
+  opacity: 0;
+}
+
+.btn-primary {
+  opacity: 1;
+}
+
+.btn-primary.active {
+  opacity: 0;
+}
