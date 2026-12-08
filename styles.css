@@ -25,10 +25,10 @@
   opacity: 0;
 }
 
-.btn-primary {
+.btn-success {
   opacity: 1;
 }
 
-.btn-primary.active {
+.btn-success.active {
   opacity: 0;
 }
